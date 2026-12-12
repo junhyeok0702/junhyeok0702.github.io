@@ -636,6 +636,8 @@ dd a:hover { border-color: var(--accent); }
 
 .tl strong { display: block; font-size: 18px; }
 .tl span { font-size: 15px; color: var(--muted); }
+.tl span a { color: var(--accent); font-weight: 500; text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--accent) 50%, transparent); }
+.tl span a:hover { border-color: var(--accent); }
 
 /* ===== 연락 ===== */
 /* 페이지의 마지막 행동(연락)을 옅은 색 카드로 묶어 끝을 분명하게 한다 */
@@ -776,7 +778,7 @@ footer {
         <div>
           <p class="name-line">저는 <span>박준혁</span>입니다.</p>
           <p>국민대학교 경영정보학부에서 경영학과 정보시스템을 함께 공부하고 있습니다. 숫자와 코드, 그리고 사람의 의사결정이 만나는 지점이 흥미롭습니다.</p>
-          <p>수업에서 배운 개념을 작은 프로젝트로 직접 확인해 보는 것을 좋아합니다. 이 홈페이지도 그 첫걸음입니다.</p>
+          <p>수업에서 배운 개념을 작은 프로젝트로 직접 확인해 보는 것을 좋아합니다. 이 홈페이지도 그 첫걸음입니다. 외부 라이브러리 없이 HTML·CSS·JavaScript만으로 한 단계씩 만들고, 써 본 사람들의 피드백을 받아 고쳐 왔습니다.</p>
         </div>
         <dl class="panel">
           <dt>이름</dt><dd>박준혁</dd>
@@ -840,7 +842,7 @@ footer {
         <!-- data-work 값은 DB의 작품 이름이라 바꾸지 않는다 (supabase/cheers.sql 의 check 조건) -->
         <article class="work" data-work="photo-night">
           <button class="work-thumb" type="button" aria-label="고양이 사진 크게 보기">
-            <img src="assets/works/kmu_cat.jpeg" alt="고양이 사진: 나무 밑동 옆 은행잎이 떨어진 풀밭에 햇볕을 받으며 웅크려 앉은 고등어 무늬와 흰 털의 고양이" width="2934" height="3912" loading="lazy">
+            <img src="assets/works/kmu_cat.jpeg" alt="고양이 사진: 나무 밑동 옆 은행잎이 떨어진 풀밭에 햇볕을 받으며 웅크려 앉은 고등어 무늬와 흰 털의 고양이" width="1200" height="1600" loading="lazy">
             <span class="zoom-label" aria-hidden="true">크게 보기</span>
           </button>
           <span class="tag">사진</span>
@@ -924,7 +926,7 @@ footer {
       <ol class="tl">
         <li class="now"><time>2026 —</time><strong>국민대학교 경영정보학부 1학년</strong><span>전공 기초를 쌓고 있습니다.</span></li>
         <li><time>2026</time><strong>개인 홈페이지 제작</strong><span>HTML, CSS, JavaScript로 직접 만들었습니다.</span></li>
-        <li><time>다음 목표</time><strong>첫 번째 프로젝트 올리기</strong><span>배운 내용을 작은 결과물로 정리해 이곳에 추가할 예정입니다.</span></li>
+        <li><time>2026</time><strong>첫 번째 프로젝트 — 미로 탈출 게임</strong><span>귀신을 피해 출구를 찾아 탈출하는 웹 게임을 만들었습니다. <a href="https://junhyeok0702.github.io/maze/">플레이하기</a></span></li>
       </ol>
     </div>
   </section>
