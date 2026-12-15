@@ -5,7 +5,7 @@
 -- 응원 한 건 = 한 행. 숫자 하나를 덮어쓰지 않고 행을 쌓은 뒤 센다.
 create table if not exists public.cheers (
   id         bigint generated always as identity primary key,   -- 고유 번호 (1, 2, 3 …)
-  work_id    text not null check (work_id in ('photo-night', 'animation-short', 'poster')),
+  work_id    text not null check (work_id in ('photo-night', 'photo-cherry', 'photo-shelf', 'animation-short', 'poster')),
   created_at timestamptz not null default now()                 -- 저장 시각
 );
 
@@ -23,7 +23,13 @@ create policy "cheers_select_anon" on public.cheers
 drop policy if exists "cheers_insert_anon" on public.cheers;
 create policy "cheers_insert_anon" on public.cheers
   for insert to anon
-  with check (work_id in ('photo-night', 'animation-short', 'poster'));
+  with check (work_id in ('photo-night', 'photo-cherry', 'photo-shelf', 'animation-short', 'poster'));
+
+-- 이미 만들어진 표의 검사 조건은 create table 이 바꾸지 않으므로 여기서 다시 건다.
+-- 예전 작품(animation-short, poster) 행은 지우지 않고 그대로 둔다.
+alter table public.cheers drop constraint if exists cheers_work_id_check;
+alter table public.cheers add constraint cheers_work_id_check
+  check (work_id in ('photo-night', 'photo-cherry', 'photo-shelf', 'animation-short', 'poster'));
 
 -- 작품별 누적 응원 횟수와 최근 응원 시각. DB가 세므로 조회 건수 제한에 걸리지 않는다.
 create or replace view public.cheer_stats

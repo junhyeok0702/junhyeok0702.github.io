@@ -5,7 +5,7 @@
 // npm 패키지 없이 내장 fetch로 Supabase REST API를 호출한다.
 
 // 작품을 바꾸면 supabase/cheers.sql 의 check 조건과 index.html 의 data-work 도 같이 바꾼다.
-const WORKS = ["photo-night", "animation-short", "poster"];
+const WORKS = ["photo-night", "photo-cherry", "photo-shelf"];
 const MAX_BODY = 1024; // 요청 본문 최대 글자 수
 
 const json = (status, body) =>
